@@ -41,6 +41,6 @@ UPS-A fails · checkpoint now · management network flap. Each is a set of **Pro
 on every Modbus point; bad quality reads 0x8000.
 
 ## Fuuz
-[fuuz/](fuuz/README.md): the Modbus device and its 9 register-block subscriptions (in `sims/tools/fuuz-wire.mjs`),
+[fuuz/](https://github.com/Fuuz-Deployment/fuuz-plant-sim/tree/main/sims/apps/ai-datacenter/fuuz/README.md): the Modbus device and its 9 register-block subscriptions (in `sims/tools/fuuz-wire.mjs`),
 an edge flow that polls Prometheus every 5 s and posts a GPU snapshot into an HTTP Server subscription, and the live
 dashboard (rack heat map, cooling, power, PUE) in `sims/fuuz/dashboards`.
