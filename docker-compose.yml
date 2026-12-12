@@ -1,5 +1,4 @@
-# AI data center pod (Modbus TCP + HTTP). Runs alone:  docker compose -f apps/ai-datacenter/docker-compose.yml up -d --build   (from sims/)
-# or with every app:                                    docker compose up -d --build                                           (from sims/)
+# AI data center pod (Modbus TCP + HTTP). Runs alone:  docker compose up -d --build   (from source, for development; the installer uses install/docker-compose.yml)
 #
 # On the plant-floor network the pod answers at 172.30.0.81 (host name ai-datacenter) on its real ports:
 #   502 Modbus TCP (EPMS / BMS gateway, unit 1)   9400 dcgm-exporter   9090 Prometheus   80 Redfish   6820 slurmrestd
@@ -7,11 +6,11 @@
 
 services:
   ai-datacenter:
-    build: { context: ../.., dockerfile: apps/ai-datacenter/Dockerfile }
-    image: plant-sim/ai-datacenter:0.1.0
+    build: .
+    image: plant-sim-ai-datacenter:dev
     hostname: aidc-pod1
     environment:
-      SIM_ALLOWED_ORIGINS: ${SIM_ALLOWED_ORIGINS:-}   # core/API.md § Access
+      SIM_ALLOWED_ORIGINS: ${SIM_ALLOWED_ORIGINS:-}   # @fuuz-sims/sdk core/API.md § Access
       SIM_API_TOKEN: ${SIM_API_TOKEN:-}
       PRESET: ${AI_DATACENTER_PRESET:-nvidia-gb200-nvl72-pod}
       DEVICE_NAME: ${AI_DATACENTER_DEVICE_NAME:-}

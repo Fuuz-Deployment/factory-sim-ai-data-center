@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { Simulator } from '@plant-sim/sim-core';
+import { Simulator } from '@fuuz-sims/sdk';
 import { DataCenterModel, REASON } from '../src/model.mjs';
 import { validateAddress, validateSettings } from '../src/main.mjs';
 

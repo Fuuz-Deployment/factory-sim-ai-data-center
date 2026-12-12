@@ -10,7 +10,7 @@
  */
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { startSim } from '@plant-sim/sim-core';
+import { startSim } from '@fuuz-sims/sdk';
 import { startServer } from './server/modbus.mjs';
 import { startHttp } from './server/http.mjs';
 import { DataCenterModel, SETTINGS_DEFAULTS } from './model.mjs';

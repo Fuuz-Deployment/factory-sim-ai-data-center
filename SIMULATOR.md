@@ -16,7 +16,7 @@ every interface, so a pump failure shows everywhere at once. Design and sources:
 On the `plant-floor` network: `172.30.0.81` (service name `ai-datacenter`).
 
 ```powershell
-docker compose -f apps/ai-datacenter/docker-compose.yml up -d --build      # from sims/ (or the root compose)
+docker compose up -d --build            # from source, on the plant-floor network
 curl.exe "http://localhost:9491/api/v1/query?query=max%20by%20(rack)%20(DCGM_FI_DEV_GPU_TEMP)"
 npm test -w @plant-sim/ai-datacenter                                       # 20 tests: model, Modbus, HTTP
 node apps/ai-datacenter/tools/make-preset.mjs                              # after editing src/points.mjs

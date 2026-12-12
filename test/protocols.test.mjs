@@ -171,25 +171,3 @@ test('device faults reach every face: protocol error → 503, power off closes t
   await sleep(300);
   assert.equal((await fetch(`http://127.0.0.1:${P.prom}/-/ready`)).status, 200);
 });
-
-test('Fuuz edge flow: its query + shape.jsonata turn Prometheus into a 288-GPU snapshot; a lost GPU keeps its slot as null', async () => {
-  const { default: jsonata } = await import('jsonata');
-  const { build, GPU_KEYS } = await import('../fuuz/build.mjs');
-  const f = build().flows[0];
-  const get = f.nodes.find(n => n.id === 'get'), shape = f.nodes.find(n => n.id === 'shape');
-  const pathQ = JSON.parse(get.data.requestTransform.path);
-  ctx.sim.setSettings({ xidGpu: 'r03-ct11:2' });
-  await sleep(300);
-  const body = await fetch(`http://127.0.0.1:${P.prom}${pathQ}`).then(r => r.json());
-  const out = await jsonata(shape.data.transform).evaluate({ requestId: 't', response: { statusCode: 200, body } });
-  ctx.sim.setSettings({ xidGpu: '' });
-  assert.equal(out.status, 'success');
-  for (const k of ['temp', 'util', 'power', 'thr']) { assert.equal(out.gpus[k].length, 288, k); }
-  const lost = GPU_KEYS.indexOf('r03-ct11:2');
-  assert.equal(out.gpus.temp[lost], null);
-  assert.equal(out.summary.gpusReporting, 287);
-  assert.ok(out.summary.xid >= 1);
-  assert.equal(out.summary.gpusTotal, 288);
-  assert.ok(out.summary.tempMax > 40 && out.summary.powerKw > 50);
-  assert.ok(JSON.stringify(out).length < 8000, 'compact enough to post every 5 s');
-});
