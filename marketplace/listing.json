@@ -30,7 +30,16 @@
         "body": "Factory Sim AI Data Center Package adds the devices, data flows and AI Data Center Dashboard, already pointed at this simulator."
       }
     ],
-    "screenshots": []
+    "screenshots": [
+      {
+        "file": "images/photo-1.jpg",
+        "caption": "Reference photo: rows of server cabinets in a data hall. Photo: Tony Marinescu on Unsplash."
+      },
+      {
+        "file": "images/photo-2.jpg",
+        "caption": "Reference photo: server cooling fans and liquid-cooling lines. Photo: Winston Chen on Unsplash."
+      }
+    ]
   },
   "pricing": {
     "model": "free",
