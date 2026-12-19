@@ -3,7 +3,7 @@
   "id": "factory-sim-ai-data-center",
   "name": "Factory Sim AI Data Center",
   "type": "tool",
-  "tagline": "Part 1 of 2: the AI data center (GB200 NVL72 pod) simulator, running in Docker on your own computer. Part 2, its Fuuz package, adds the devices and dashboard.",
+  "tagline": "Part 1 of 2: the AI data center (GB200 NVL72 pod) simulator, running in the fuuz-sim app on your own computer. Part 2, its Fuuz package, adds the devices and dashboard.",
   "categories": [
     "Manufacturing"
   ],
@@ -11,12 +11,12 @@
     "cloud": {
       "supported": true,
       "minVersion": "2026.12.0",
-      "notes": "Runs in Docker on your computer and reaches this environment through the suite's device gateway (sims-gateway)"
+      "notes": "Runs on your computer in the fuuz-sim app (Windows, macOS, Linux) and reaches this environment through the Fuuz device gateway (sims-gateway)"
     },
     "onprem": {
       "supported": true,
       "minVersion": "2026.12.0",
-      "notes": "Runs in Docker on your computer and reaches this environment through the suite's device gateway (sims-gateway)"
+      "notes": "Runs on your computer in the fuuz-sim app (Windows, macOS, Linux) and reaches this environment through the Fuuz device gateway (sims-gateway)"
     },
     "edge": {
       "supported": true,
@@ -25,7 +25,7 @@
     }
   },
   "package": {
-    "path": "Plant Sim AI Data Center@1.1.3.fuuz"
+    "path": "Plant Sim AI Data Center@1.1.4.fuuz"
   },
   "dependsOn": []
 }

@@ -22,7 +22,7 @@ facility point real sites expose over BACnet or SNMP is also commonly available 
 
 ## 2. Decisions
 
-1. **One container is one AI pod** (a scalable unit): 4 GB200 NVL72 racks = 72 compute trays = **288 GPUs**, 2 CDUs,
+1. **One simulator is one AI pod** (a scalable unit): 4 GB200 NVL72 racks = 72 compute trays = **288 GPUs**, 2 CDUs,
    2 CRAHs, a dry cooler + trim chiller plant, 2N UPS. One physical model drives everything, so the protocols
    agree: a CDU pump failure shows on Modbus (flow, DP, pump states, alarm word), in DCGM (GPU temperatures,
    clocks event reasons), in Redfish (CDU pump health, GPU sensor health) and in the EPMS power.
