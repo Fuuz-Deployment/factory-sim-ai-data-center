@@ -15,5 +15,19 @@
   "needs": [],
   "bundles": [
     "facilities"
-  ]
+  ],
+  "env": {
+    "PRESET": "nvidia-gb200-nvl72-pod",
+    "ADVERTISE_HOST": "localhost",
+    "PROTOCOL_PORT": "5581",
+    "DCGM_PORT": "9481",
+    "PROM_PORT": "9491",
+    "REDFISH_PORT": "8481",
+    "SLURM_PORT": "6881"
+  },
+  "fuuz": {
+    "package": "Plant Sim AI Data Center",
+    "packageVersion": "1.1.4",
+    "dashboardRoute": "/simsAidc/plantSimAiDataCenterDashboard"
+  }
 }

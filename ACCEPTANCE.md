@@ -1,8 +1,8 @@
-# ai-datacenter acceptance (run on the host, against the compose stack)
+# ai-datacenter acceptance (run on the host)
 
-Start: `docker compose -f apps/ai-datacenter/docker-compose.yml up -d --build` (from sims/), or the root compose.
-Host ports: Modbus 5581, dcgm-exporter 9481, Prometheus 9491, Redfish 8481, slurmrestd 6881, UI 7081. On plant-floor:
-`ai-datacenter` / 172.30.0.81 at 502, 9400, 9090, 80, 6820.
+Start: turn it on in the fuuz-sim app, or run it from source with the environment in `install/sim.json`
+(SIMULATOR.md). Ports: Modbus 5581, dcgm-exporter 9481, Prometheus 9491, Redfish 8481, slurmrestd 6881, UI 7081.
+The Fuuz gateway (in Docker) reaches the same ports at `host.docker.internal`.
 
 ## 1. Any client
 - [ ] Modbus (any master, unit 1): input registers 0–22 hold the site block; PUE ×1000 around 1150–1250; holding
@@ -34,6 +34,6 @@ Host ports: Modbus 5581, dcgm-exporter 9481, Prometheus 9491, Redfish 8481, slur
 - `npm test` (21 tests): the model (steady state, checkpoint, pump failover, CDU loss with throttling, clogged tray,
   XID restart, utility outage, power cap, leak isolation), Modbus over the wire with modbus-serial, every HTTP face,
   device faults on every port, and the Fuuz edge flow's PromQL + JSONata shape against the running sim.
-- The image builds and runs on plant-floor; the gateway container resolves `ai-datacenter` and gets answers from it.
+- Not yet verified since it moved out of Docker: the Fuuz gateway reaching it at `host.docker.internal`.
 - Not verified: a real CDU / UPS register map (ours is modelled, PROTOCOL.md), HTTPS / auth on Redfish, Kepware or
   Ignition against the Modbus map.
